@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehndi Ceremony Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#d9622b;}
+  body{display:flex;align-items:center;justify-content:center;}
+  #card{position:relative;height:100vh;max-width:100vw;aspect-ratio:396/558;overflow:hidden;container-type:inline-size;background:#d9622b;}
+  #card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .girl{animation:girl 14s infinite;}
+  @keyframes girl{0%,16%{opacity:1}24%,76%{opacity:0}86%,100%{opacity:1}}
+
+  .t{position:absolute;left:0;right:0;text-align:center;color:#fff3e0;opacity:0;}
+  /* title block */
+  .A{top:40.5%;animation:A 14s infinite;}
+  .A .script{font-family:'Great Vibes','Brush Script MT',cursive;font-size:11.5cqw;line-height:1.12;}
+  /* date block */
+  .B{top:40.5%;animation:B 14s infinite;font-family:'Lora',Georgia,serif;}
+  .B .wd{font-size:3.8cqw;letter-spacing:.2em;margin-bottom:2.2cqw;}
+  .B .day{font-size:10.5cqw;line-height:1;border-top:1px solid #fff3e0aa;border-bottom:1px solid #fff3e0aa;padding:2cqw 0;margin:0 auto;width:15cqw;}
+  .B .mo{font-size:3.4cqw;letter-spacing:.2em;margin:1.5cqw 0 2.5cqw;}
+  .B .tm{font-size:4.8cqw;letter-spacing:.08em;border-top:1px solid #fff3e0aa;padding-top:2.5cqw;margin:0 auto;width:20cqw;}
+  .addr{top:86%;font-family:'Lora',Georgia,serif;font-size:2.9cqw;animation:B 14s infinite;}
+  @keyframes A{0%,28%{opacity:0}33%,50%{opacity:1}55%,100%{opacity:0}}
+  @keyframes B{0%,55%{opacity:0}60%,76%{opacity:1}81%,100%{opacity:0}}
+</style>
+</head>
+<body>
+<div id="card">
+  <img src="scene.jpg" alt="">
+  <img class="girl" src="girl.jpg" alt="">
+
+  <div class="t A">
+    <div class="script" id="name"></div>
+    <div class="script" id="e1"></div>
+    <div class="script" id="e2"></div>
+  </div>
+
+  <div class="t B">
+    <div class="wd" id="weekday"></div>
+    <div class="day" id="day"></div>
+    <div class="mo" id="month"></div>
+    <div class="tm" id="time"></div>
+  </div>
+  <div class="t addr" id="address"></div>
+</div>
+
+<script>
+/* ============ EDIT YOUR DETAILS HERE ============ */
+const INVITE = {
+  name:    "Aisha",
+  event:   "Mehndi Ceremony",   // first word = line 1, rest = line 2
+  weekday: "MONDAY",
+  day:     "12th",
+  month:   "JANUARY",
+  time:    "8:00 PM",
+  address: "123 Anywhere St., Any City"
+};
+/* ================================================ */
+const $=id=>document.getElementById(id), w=INVITE.event.split(" ");
+$("name").textContent=INVITE.name+"\u2019s";
+$("e1").textContent=w[0]||""; $("e2").textContent=w.slice(1).join(" ");
+["weekday","day","month","time","address"].forEach(k=>$(k).textContent=INVITE[k]);
+document.title=INVITE.name+"\u2019s "+INVITE.event;
+</script>
+</body>
+</html>
